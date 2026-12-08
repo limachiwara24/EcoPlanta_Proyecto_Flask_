@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}<h2>Registro de cuidados</h2><div class="card mb-4"><div class="card-body"><form method="post" class="row g-3">
+<div class="col-md-4"><label class="form-label">Planta</label><select class="form-select" name="planta_id" required>{% for p in plantas %}<option value="{{p.id}}">{{p.nombre}}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Tipo de cuidado</label><select class="form-select" name="tipo_cuidado_id" required>{% for t in tipos %}<option value="{{t.id}}">{{t.nombre}}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Responsable</label><select class="form-select" name="responsable_id"><option value="">Sin asignar</option>{% for r in responsables %}<option value="{{r.id}}">{{r.usuario.nombre}}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Fecha</label><input class="form-control" type="date" name="fecha" required></div>
+<div class="col-md-8"><label class="form-label">Observaciones</label><input class="form-control" name="observaciones"></div>
+<div><button class="btn btn-success">Guardar cuidado</button></div></form></div></div>
+<div class="card"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Planta</th><th>Tipo</th><th>Fecha</th><th>Responsable</th><th>Observaciones</th></tr></thead><tbody>{% for r in registros %}<tr><td>{{r.planta.nombre}}</td><td>{{r.tipo_cuidado.nombre}}</td><td>{{r.fecha}}</td><td>{{r.responsable.usuario.nombre if r.responsable else '-'}}</td><td>{{r.observaciones or '-'}}</td></tr>{% else %}<tr><td colspan="5">Sin registros.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

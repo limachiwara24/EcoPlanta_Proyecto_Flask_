@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}<h2>Programación de cuidados</h2><div class="card mb-4"><div class="card-body"><form method="post" class="row g-3">
+<div class="col-md-4"><label class="form-label">Planta</label><select class="form-select" name="planta_id" required>{% for p in plantas %}<option value="{{p.id}}">{{p.nombre}}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Tipo de cuidado</label><select class="form-select" name="tipo_cuidado_id" required>{% for t in tipos %}<option value="{{t.id}}">{{t.nombre}}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Frecuencia</label><input class="form-control" name="frecuencia" placeholder="Cada 3 días" required></div>
+<div class="col-md-4"><label class="form-label">Próxima fecha</label><input class="form-control" type="date" name="proxima_fecha" required></div>
+<div class="col-md-8"><label class="form-label">Observaciones</label><input class="form-control" name="observaciones"></div><div><button class="btn btn-success">Guardar programación</button></div></form></div></div>
+<div class="card"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Planta</th><th>Cuidado</th><th>Frecuencia</th><th>Próxima fecha</th></tr></thead><tbody>{% for x in items %}<tr><td>{{x.planta.nombre}}</td><td>{{x.tipo_cuidado.nombre}}</td><td>{{x.frecuencia}}</td><td>{{x.proxima_fecha}}</td></tr>{% else %}<tr><td colspan="4">Sin programaciones.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

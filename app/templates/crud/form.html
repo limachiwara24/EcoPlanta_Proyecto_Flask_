@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}<div class="row justify-content-center"><div class="col-lg-8"><div class="card"><div class="card-body p-4"><h2 class="mb-4">{{ 'Editar' if obj else 'Nuevo' }}: {{ cfg.title }}</h2>
+<form method="post">{% for key,label in cfg.fields %}<div class="mb-3"><label class="form-label">{{ label }}</label>
+{% if key in cfg.get('selects',{}) %}<select class="form-select" name="{{ key }}" required><option value="">Seleccione...</option>{% for op in cfg['selects'][key].query.all() %}<option value="{{ op.id }}" {% if obj and obj|attr(key)==op.id %}selected{% endif %}>{{ op.nombre }}</option>{% endfor %}</select>
+{% elif key=='descripcion' %}<textarea class="form-control" name="{{ key }}" rows="3">{{ obj|attr(key) if obj else '' }}</textarea>
+{% else %}<input class="form-control" name="{{ key }}" value="{{ obj|attr(key) if obj and obj|attr(key) is not none else '' }}" {% if key=='nombre' %}required{% endif %}>{% endif %}</div>{% endfor %}
+<button class="btn btn-success">Guardar</button> <a class="btn btn-secondary" href="{{ url_for('crud.listar',slug=slug) }}">Cancelar</a></form></div></div></div></div>{% endblock %}

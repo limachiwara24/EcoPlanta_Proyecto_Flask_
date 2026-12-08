@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar sesión{% endblock %}
+
+{% block content %}
+	<div class="row justify-content-center">
+		<div class="col-md-5">
+			<div class="card shadow-sm">
+				<div class="card-body p-4">
+					<h2 class="text-success text-center mb-4 d-flex justify-content-center align-items-center">
+						<img src="{{ url_for('static', filename='css/img/logo1.jpeg') }}" 
+							 alt="Logo EcoPlanta" width="45" height="45" 
+							 class="rounded-circle object-fit-cover me-2">
+						EcoPlanta
+					</h2>
+					<h5 class="mb-3">Iniciar sesión</h5>
+					<form method="post">
+						<div class="mb-3">
+							<label class="form-label">Correo electrónico</label>
+							<input class="form-control" type="email" name="correo" required>
+						</div>
+						<div class="mb-3">
+							<label class="form-label">Contraseña</label>
+							<input class="form-control" type="password" name="password" required>
+						</div>
+						<button class="btn btn-success w-100">Ingresar</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

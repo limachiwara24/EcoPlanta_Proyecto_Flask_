@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h2>{{ cfg.title }}</h2><a class="btn btn-success" href="{{ url_for('crud.nuevo',slug=slug) }}">+ Nuevo registro</a></div>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>ID</th>{% for key,label in cfg.fields %}<th>{{ label }}</th>{% endfor %}<th>Acciones</th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ item.id }}</td>{% for key,label in cfg.fields %}<td>{% set val=item|attr(key) %}{% if key == 'tipo_id' %}{{ item.tipo.nombre if item.tipo else '-' }}{% elif key == 'ubicacion_id' %}{{ item.ubicacion.nombre if item.ubicacion else '-' }}{% else %}{{ val or '-' }}{% endif %}</td>{% endfor %}
+<td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('crud.editar',slug=slug,item_id=item.id) }}">Editar</a>
+<form class="d-inline" method="post" action="{{ url_for('crud.eliminar',slug=slug,item_id=item.id) }}" onsubmit="return confirm('¿Eliminar este registro?')"><button class="btn btn-sm btn-outline-danger">Eliminar</button></form></td></tr>
+{% else %}<tr><td colspan="{{ cfg.fields|length + 2 }}" class="text-center text-muted py-4">No hay registros.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}
